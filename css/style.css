@@ -865,15 +865,32 @@ body {
    ============================================================ */
 
 @media print {
-  @page { margin: 0; size: A4; }
+  @page { margin: 0; size: A4 portrait; }
+  html, body {
+    height: 100vh !important;
+    overflow: hidden !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   .site-header, .hero, .how-section, .faq-section, .site-footer,
   .action-row, .output-meta, .print-note, .step-label,
+  .ad-slot,
   #step1, #step2 { display: none !important; }
-  .app-card { border: none !important; box-shadow: none !important; }
-  .app-section { padding: 0 !important; }
-  .container { max-width: 100% !important; padding: 0 !important; }
-  .step-block { padding: 0 !important; border: none !important; }
-  .canvas-wrap { border: none !important; margin: 0 !important; background: transparent !important; }
-  #outputCanvas { width: 100% !important; height: auto !important; display: block !important; }
-  body { background: white !important; margin: 0 !important; }
+  
+  .app-card { border: none !important; box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; }
+  .app-section { padding: 0 !important; margin: 0 !important; }
+  .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .step-block { padding: 0 !important; border: none !important; margin: 0 !important; }
+  .canvas-wrap { border: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+  
+  #outputCanvas { 
+    max-width: 100% !important; 
+    max-height: 100vh !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important; 
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
 }
